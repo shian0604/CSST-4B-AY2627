@@ -1,0 +1,815 @@
+/* COLOR PALETTE */
+:root {
+  --primary: #F6F2E7;
+  --secondary: #EEE9DA;
+  --brown: #524646; /* Used for Texts Too */
+  --text-name-design: #D9D5BC;
+  --red-string: #E6373A;
+
+  --shadow-clr: #BDC6CD; /* Multiply with Layer Blur, spread */
+
+  --border-clr: #C9C6B8;
+  --border-clr2: #C0B7AE; /* For label borders */
+
+  --blue: #37E6DE; /* Gradient */
+  --white: #FFFFF6; /* Gradient */
+  --txt-design-clr: #57E8D0;
+  --text-design-clr-boder: #4F9DAA; /* 80% Opacity */
+
+  /* Derived Helpers */
+  --bs-body-font-family: 'Times New Roman', Times, serif;
+  --card-shadow: 10px 14px 22px rgba(189, 198, 205, 0.78);
+  --geometric-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F6F2E7'/%3E%3Cpath d='M32 0 Q32 32 64 32 Q32 32 32 64 Q32 32 0 32 Q32 32 32 0 Z' fill='%23EEE9DA' stroke='%23C9C6B8' stroke-width='0.9'/%3E%3Cpath d='M0 0 Q0 16 16 16 Q0 16 0 32' fill='none' stroke='%23C9C6B8' stroke-width='0.75'/%3E%3Cpath d='M64 0 Q64 16 48 16 Q64 16 64 32' fill='none' stroke='%23C9C6B8' stroke-width='0.75'/%3E%3Cpath d='M0 64 Q0 48 16 48 Q0 48 0 32' fill='none' stroke='%23C9C6B8' stroke-width='0.75'/%3E%3Cpath d='M64 64 Q64 48 48 48 Q64 48 64 32' fill='none' stroke='%23C9C6B8' stroke-width='0.75'/%3E%3C/svg%3E");
+  --main-geometric-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F6F2E7'/%3E%3Cpath d='M32 1 L38 24 L63 32 L38 40 L32 63 L26 40 L1 32 L26 24 Z' fill='%23EEE9DA' stroke='%23C9C6B8' stroke-width='0.9'/%3E%3Cpath d='M0 0 L16 9 L32 0 M64 0 L48 9 L32 0 M0 64 L16 55 L32 64 M64 64 L48 55 L32 64' fill='none' stroke='%23C9C6B8' stroke-width='0.75'/%3E%3C/svg%3E");
+  --plaque-9slice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M10 2 H50 V10 H58 V50 H50 V58 H10 V50 H2 V10 H10 Z' fill='%23FFFFF6' stroke='%23C0B7AE' stroke-width='1.5'/%3E%3Cpath d='M13 5 H47 V13 H55 V47 H47 V55 H13 V47 H5 V13 H13 Z' fill='none' stroke='%23C0B7AE' stroke-width='0.9'/%3E%3C/svg%3E");
+}
+
+/* GLOBAL RESET & TYPOGRAPHY */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  color: var(--brown);
+  background-color: var(--white);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ============================================================================
+   ORNATE NOTCHED VINTAGE PLAQUE (9-Slice Scalable Frame)
+   ============================================================================ */
+.ornate-plaque {
+  border-style: solid;
+  border-width: 11px;
+  border-image-source: var(--plaque-9slice);
+  border-image-slice: 14 fill;
+  border-image-repeat: stretch;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 168px;
+  padding: 1px 16px;
+  background-color: transparent;
+}
+
+.ornate-plaque-text {
+  color: var(--brown);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1.1;
+}
+
+/* ============================================================================
+   1. MAIN INTERFACE (HANGING GALLERY)
+   ============================================================================ */
+.main-interface-body {
+  background-color: var(--white);
+  overflow: hidden;
+}
+
+.main-stage {
+  width: calc(100% - 30px);
+  max-width: 1800px;
+  height: min(87vh, 920px);
+  min-height: min(560px, calc(100vh - 40px));
+  margin: 20px auto 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--primary);
+  background-image: var(--main-geometric-pattern);
+  background-size: 64px 64px;
+  border: 1px solid rgba(201, 198, 184, 0.8);
+  box-shadow: 0 12px 30px rgba(82, 70, 70, 0.14);
+}
+
+/* Watermark Header */
+.watermark-header {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  text-align: center;
+  pointer-events: none;
+  padding: 0 1rem;
+  overflow: hidden;
+}
+
+.watermark-name {
+  margin: 0;
+  font-size: clamp(2.1rem, 5.2vw, 4.75rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  color: var(--text-name-design);
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 3px 5px 8px rgba(189, 198, 205, 0.55);
+  user-select: none;
+}
+
+/* Decorative Botanical Assets & Mascot (Main Interface) */
+.decor-asset {
+  position: fixed;
+  pointer-events: none;
+  user-select: none;
+}
+
+.decor-plant-top-right {
+  top: -12px;
+  right: -100px;
+  width: clamp(220px, 33vw, 390px);
+  z-index: 6;
+  transform: rotate(10deg);
+  transform-origin: top right;
+}
+
+.decor-plant-bottom-left {
+  bottom: -10px;
+  left: -10px;
+  width: clamp(190px, 22vw, 300px);
+  z-index: 6;
+  transform: rotate(10deg);
+  transform-origin: bottom left;
+}
+
+.decor-plant-bottom-right {
+  bottom: -12px;
+  right: -12px;
+  width: clamp(180px, 21vw, 290px);
+  z-index: 5;
+  transform: rotate(-13deg);
+  transform-origin: bottom right;
+}
+
+.decor-mascot-main {
+  bottom: 8px;
+  right: 12px;
+  width: clamp(130px, 15vw, 210px);
+  z-index: 7;
+}
+
+/* Bottom-Left Ornamental Line + 4-Point Star */
+.bottom-star-rule {
+  position: fixed;
+  bottom: 28px;
+  left: 0;
+  width: clamp(180px, 37vw, 480px);
+  display: flex;
+  align-items: center;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.bottom-star-rule .rule-line {
+  flex-grow: 1;
+  height: 1.5px;
+  background-color: var(--brown);
+}
+
+.bottom-star-rule .rule-star {
+  color: var(--brown);
+  font-size: 1.05rem;
+  line-height: 1;
+  margin-left: 6px;
+}
+
+/* Carousel Navigation Arrows */
+.carousel-nav-btn {
+  position: fixed;
+  top: 46%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  z-index: 10;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 3px 6px rgba(189, 198, 205, 0.8));
+}
+
+.carousel-nav-btn img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.carousel-nav-next {
+  right: 22px;
+}
+
+.carousel-nav-prev {
+  left: 22px;
+}
+
+.carousel-nav-prev img {
+  transform: rotate(180deg);
+}
+
+/* Hanging Gallery Viewport & Track */
+.hanging-gallery-viewport {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  cursor: grab;
+}
+
+.hanging-gallery-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.hanging-gallery-viewport:active {
+  cursor: grabbing;
+}
+
+.hanging-gallery-track {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(20px, 2.4vw, 36px);
+  padding: 0 clamp(44px, 6vw, 96px) 76px;
+  width: max-content;
+  min-width: 100%;
+  justify-content: center;
+}
+
+/* Individual Hanging Unit (Red String + Card) */
+.hanging-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.red-string {
+  width: 2px;
+  background-color: var(--red-string);
+  flex-shrink: 0;
+  filter: drop-shadow(2px 3px 2px rgba(82, 70, 70, 0.38));
+}
+
+/* Staggered Vertical Heights Matching Figma Concept */
+.hanging-unit--up .red-string {
+  height: clamp(88px, 14vh, 130px);
+}
+
+.hanging-unit--down .red-string {
+  height: clamp(190px, 33vh, 275px);
+}
+
+@media (min-width: 576px) {
+  .hanging-unit:nth-child(1) .red-string {
+    height: clamp(100px, 17.3vh, 145px);
+  }
+
+  .hanging-unit:nth-child(4) .red-string {
+    height: clamp(220px, 37.6vh, 300px);
+  }
+
+  .hanging-unit:nth-child(5) .red-string {
+    height: clamp(120px, 20vh, 170px);
+  }
+}
+
+/* Hanging Card Styling */
+.lab-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(215px, 18.5vw, 255px);
+  background-color: var(--white);
+  border: 1px solid var(--border-clr);
+  padding: 13px 13px 26px;
+  box-shadow: 12px 16px 0 rgba(112, 121, 124, 0.56),
+    18px 24px 20px rgba(112, 121, 124, 0.35);
+  color: var(--brown);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lab-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 16px 20px 0 rgba(112, 121, 124, 0.62),
+    23px 30px 24px rgba(112, 121, 124, 0.4);
+}
+
+.hanging-gallery-viewport.is-scrolling .lab-card {
+  box-shadow: 18px 22px 0 rgba(112, 121, 124, 0.64),
+    26px 32px 24px rgba(112, 121, 124, 0.42);
+}
+
+.lab-card-inner {
+  width: 100%;
+}
+
+.lab-card-gradient {
+  width: 100%;
+  aspect-ratio: 3 / 4.05;
+  background: linear-gradient(180deg, var(--blue) 0%, #7EF0E8 58%, var(--white) 100%);
+  border: 1px solid rgba(79, 157, 170, 0.28);
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+}
+
+.lab-card-display-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  font-size: clamp(1.75rem, 2.25vw, 2.25rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--txt-design-clr);
+  -webkit-text-stroke: 1px rgba(79, 157, 170, 0.8);
+  text-shadow: 0 1px 2px rgba(79, 157, 170, 0.22);
+  user-select: none;
+}
+
+.lab-card-plaque {
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+
+/* ============================================================================
+   2. LAB ACTIVITY INTERFACE
+   ============================================================================ */
+.activity-interface-body {
+  background-color: var(--white);
+  min-height: 100vh;
+}
+
+.activity-shell {
+  max-width: 1480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px clamp(18px, 3.2vw, 48px) 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Corner Overlays on Lab Activity Interface */
+.activity-plant-top-right {
+  position: fixed;
+  top: -8px;
+  right: -10px;
+  width: clamp(115px, 12.5vw, 185px);
+  z-index: 8;
+}
+
+.activity-plant-bottom-right {
+  position: fixed;
+  bottom: -12px;
+  right: -12px;
+  width: clamp(145px, 16vw, 240px);
+  z-index: 8;
+}
+
+.activity-mascot-bottom-left {
+  position: fixed;
+  bottom: 8px;
+  left: 10px;
+  width: clamp(95px, 10.5vw, 155px);
+  z-index: 9;
+}
+
+/* Top Header Container */
+.activity-header-box {
+  background-color: var(--primary);
+  border: 1px solid var(--border-clr);
+  border-radius: 3px;
+  padding: 14px 24px;
+  position: relative;
+  z-index: 4;
+}
+
+.header-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.header-back-btn:hover {
+  transform: translateX(-2px);
+}
+
+.header-back-btn img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+/* Embossed Outlined Serif Title Matching Figma */
+.activity-main-title {
+  font-size: clamp(1.35rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #F4F0E4;
+  -webkit-text-stroke: 1px var(--border-clr);
+  text-shadow: 1px 1px 0 var(--border-clr);
+}
+
+.header-actions {
+  position: relative;
+  z-index: 10;
+}
+
+/* Pill Buttons & Selectors */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 7px 22px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-style: italic;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.pill-btn:hover {
+  opacity: 0.92;
+}
+
+.pill-btn-dark {
+  background-color: var(--brown);
+  color: var(--white);
+  border: 1px solid var(--brown);
+}
+
+.pill-btn-light {
+  background-color: var(--secondary);
+  color: var(--brown);
+  border: 1px solid var(--border-clr);
+}
+
+.pill-btn-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+
+.pill-select {
+  border-radius: 999px;
+  background-color: var(--white);
+  border: 1px solid var(--border-clr);
+  color: var(--brown);
+  font-weight: 700;
+  padding: 6px 32px 6px 16px;
+  width: auto;
+  cursor: pointer;
+}
+
+.pill-select:focus {
+  border-color: var(--brown);
+  box-shadow: none;
+}
+
+/* Workspace Row */
+.activity-workspace-row {
+  flex-grow: 1;
+  position: relative;
+  z-index: 4;
+}
+
+/* Left Sub-Tab Container */
+.activity-tabs-box {
+  background-color: var(--primary);
+  border: 1px solid var(--border-clr);
+  border-radius: 3px;
+  padding: 12px 18px;
+}
+
+.pill-tab-btn {
+  border-radius: 999px;
+  padding: 6px 28px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-style: italic;
+  background-color: var(--secondary);
+  color: var(--brown);
+  border: 1px solid var(--border-clr);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pill-tab-btn.active {
+  background-color: var(--brown);
+  color: var(--white);
+  border-color: var(--brown);
+}
+
+/* Visual Viewport Container (Geometric Pattern) */
+.activity-viewport-box {
+  background-color: var(--primary);
+  background-image: var(--geometric-pattern);
+  background-size: 64px 64px;
+  border: 1px solid var(--border-clr);
+  border-radius: 3px;
+  padding: 28px 24px 40px;
+  min-height: 460px;
+}
+
+/* Comparison Canvas Frame Cards */
+.canvas-frame-card {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  background-color: var(--white);
+  border: 1px solid var(--border-clr);
+  padding: 11px 11px 22px;
+  box-shadow: 4px 6px 14px rgba(189, 198, 205, 0.55);
+}
+
+.canvas-frame-inner {
+  width: 100%;
+}
+
+.canvas-gradient-surface {
+  width: 100%;
+  aspect-ratio: 1 / 1.04;
+  background: linear-gradient(180deg, var(--blue) 0%, #86F1E9 62%, var(--white) 100%);
+  border: 1px solid rgba(79, 157, 170, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.canvas-media {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: var(--white);
+}
+
+.canvas-placeholder-hint {
+  color: var(--brown);
+  font-size: 0.9rem;
+  font-style: italic;
+  opacity: 0.72;
+  letter-spacing: 0.03em;
+}
+
+.canvas-frame-plaque {
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+
+/* Right Details & Controls Panel */
+.activity-details-box {
+  background-color: var(--primary);
+  border: 1px solid var(--border-clr);
+  border-radius: 3px;
+  padding: 16px 22px 22px;
+}
+
+.details-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--brown);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.details-star {
+  font-style: normal;
+  font-size: 1.2rem;
+}
+
+.details-dashed-divider {
+  border: 0;
+  border-top: 1.5px dashed var(--brown);
+  opacity: 0.85;
+  margin: 12px 0 16px;
+}
+
+.details-subhead {
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--brown);
+  margin-bottom: 4px;
+}
+
+.details-text {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--brown);
+}
+
+.details-subtext {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--brown);
+  opacity: 0.85;
+}
+
+.details-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--brown);
+  margin-bottom: 4px;
+}
+
+.details-hint {
+  font-size: 0.8rem;
+  color: var(--brown);
+  opacity: 0.78;
+}
+
+.custom-file-input,
+.custom-select {
+  background-color: var(--white);
+  border: 1px solid var(--border-clr);
+  color: var(--brown);
+}
+
+.custom-file-input:focus,
+.custom-select:focus {
+  border-color: var(--brown);
+  box-shadow: none;
+}
+
+.details-metrics-card {
+  background-color: var(--secondary);
+  border: 1px solid var(--border-clr);
+  border-radius: 3px;
+  padding: 12px 14px;
+  position: relative;
+  z-index: 9;
+}
+
+.details-metrics-list li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  padding: 3px 0;
+  border-bottom: 1px dotted var(--border-clr2);
+}
+
+.details-metrics-list li:last-child {
+  border-bottom: none;
+}
+
+/* Source Code Modal */
+.custom-modal-content {
+  background-color: var(--primary);
+  border: 1px solid var(--border-clr);
+  color: var(--brown);
+}
+
+.custom-modal-header {
+  background-color: var(--secondary);
+  border-bottom: 1px solid var(--border-clr);
+}
+
+.custom-file-badge {
+  background-color: var(--brown);
+  color: var(--white);
+  font-size: 0.85rem;
+  padding: 5px 12px;
+}
+
+.source-code-block {
+  background-color: var(--white);
+  border: 1px solid var(--border-clr);
+  padding: 14px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--brown);
+  white-space: pre-wrap;
+}
+
+/* ============================================================================
+   3. RESPONSIVE ADAPTATIONS
+   ============================================================================ */
+@media (max-width: 991.98px) {
+  .activity-shell {
+    padding-bottom: 110px;
+  }
+
+  .activity-viewport-box {
+    min-height: 360px;
+  }
+
+  .hanging-gallery-track {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .main-stage {
+    width: calc(100% - 20px);
+    height: min(88vh, 760px);
+    min-height: min(500px, calc(100vh - 24px));
+    margin-top: 12px;
+  }
+
+  .watermark-name {
+    font-size: 1.65rem;
+    top: 14px;
+  }
+
+  .hanging-unit--up .red-string {
+    height: 72px;
+  }
+
+  .hanging-unit--down .red-string {
+    height: 145px;
+  }
+
+  .lab-card {
+    width: 195px;
+  }
+
+  .ornate-plaque {
+    min-width: 145px;
+  }
+
+  .activity-header-box {
+    padding: 12px 14px;
+  }
+
+  .pill-btn {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+  }
+}
+
+/* ============================================================================
+   4. LAB ACTIVITY 1 INTERACTIVE ENHANCEMENTS
+   ============================================================================ */
+.activity-course-subtitle {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--brown);
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+#inputPreviewImg {
+  cursor: crosshair;
+}
+
+.details-param-val {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--brown);
+  background-color: var(--secondary);
+  border: 1px solid var(--border-clr);
+  padding: 0 8px;
+  border-radius: 999px;
+}
+
+.custom-range::-webkit-slider-thumb {
+  background-color: var(--brown);
+}
+
+.custom-range::-moz-range-thumb {
+  background-color: var(--brown);
+}
